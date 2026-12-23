@@ -320,7 +320,6 @@ nav {
   gap: 40px 5vw;
   align-items: center;
   padding-block: clamp(48px, 7vw, 96px);
-  background: #dbe1f8;
 }
 .area dl {
   display: grid;
@@ -335,13 +334,16 @@ dd {
 }
 .map {
   display: block;
+  border-radius: 6px;
+  background: #d3e3ff;
   width: 100%;
   fill: var(--ink);
   font-size: 12px;
 }
 .ring {
   fill: none;
-  stroke: #a9b4df;
+  stroke: #6d93e0;
+  stroke-dasharray: 3 4;
   stroke-width: 1;
 }
 .ring-label {
@@ -353,15 +355,65 @@ dd {
   fill: var(--soft);
   font-size: 11px;
 }
+.sea {
+  fill: #86aef7;
+}
+.wall-light {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.roof,
+.train,
+.home-roof {
+  fill: #2f63d6;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.soft {
+  fill: #7ea4f2;
+}
 .home {
   fill: var(--light);
   stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke-width: 2;
+}
+.home-roof {
+  fill: var(--ink);
+}
+.home .ink {
+  fill: var(--ink);
+  stroke: none;
+}
+.rail,
+.hands {
+  fill: none;
+  stroke: var(--ink);
+}
+.clock {
+  fill: var(--light);
+  stroke: var(--ink);
+}
+.glass {
+  fill: #fff;
 }
 .map text {
-  stroke: #dbe1f8;
-  stroke-width: 5;
+  stroke: #d3e3ff;
+  stroke-width: 4;
   paint-order: stroke;
+}
+.map .sea-label {
+  fill: #1d3f8f;
+  stroke: none;
+  text-anchor: middle;
+}
+.map .at-sea {
+  fill: var(--ink);
+  stroke: #86aef7;
+}
+.area figcaption {
+  margin-top: 12px;
 }
 .home-label {
   font-size: 15px;
