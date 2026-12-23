@@ -12,6 +12,9 @@ interface Plan {
   items: Item[];
 }
 
+// Anchors on the apartments page, in the same order as the plans.
+export const ids = ['studio', 'one-bedroom', 'two-bedrooms'];
+
 export const depth = 650;
 
 export const plans: Plan[] = [

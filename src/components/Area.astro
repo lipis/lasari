@@ -1,0 +1,33 @@
+---
+import Map from './Map.astro';
+import { copy, lasari, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="area">
+  <div>
+    <h1>{t.areaTitle}</h1>
+    <dl>
+      {t.area.map(([name, text]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="actions">
+      <a class="button" href={lasari.directions}>
+        {t.directions}
+      </a>
+    </p>
+  </div>
+  <figure>
+    <Map lang={lang} />
+    <figcaption class="small">{t.mapNote}</figcaption>
+  </figure>
+</section>

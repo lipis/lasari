@@ -1,0 +1,86 @@
+---
+import Plan from './Plan.astro';
+import { ids, plans } from '../data/plans';
+import { copy, lasari, link, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="hero">
+  <h1>{t.headline}</h1>
+  <div>
+    <p>{t.lead}</p>
+    <p class="actions">
+      <a class="button" href={lasari.booking}>
+        {t.bookLong}
+      </a>
+      <a class="button ghost" href={lasari.gallery[lang]}>
+        {t.photos}
+      </a>
+    </p>
+  </div>
+</section>
+<section class="rooms" data-rooms>
+  <div class="arrive" data-arrive hidden>
+    <label for="hour">{t.arrive}</label>
+    <output for="hour" data-clock>
+      21:30
+    </output>
+    <input
+      id="hour"
+      type="range"
+      min="0"
+      max="1425"
+      step="15"
+      value="1290"
+      aria-valuetext="21:30"
+    />
+    <p
+      data-note
+      data-night={t.notes.night}
+      data-early={t.notes.early}
+      data-ready={t.notes.ready}
+    >
+      {t.notes.ready}
+    </p>
+  </div>
+  <ul>
+    {plans.map((p, i) => (
+      <li style={`--w: ${p.width}`}>
+        <div class="sky">
+          <Plan index={i} label={`${t.plan}: ${t.rooms[i][0]}`} />
+        </div>
+        <div class="room">
+          <h2>
+            <a href={`${link(lang, 'apartments')}#${ids[i]}`}>
+              {t.rooms[i][0]}
+            </a>
+          </h2>
+          <p class="size">
+            {p.area} {t.unit}
+            <span>
+              {t.upTo} {p.guests} {t.guests}
+            </span>
+          </p>
+          <p>{t.rooms[i][1]}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="small">{t.scale}</p>
+</section>
+<nav class="more" aria-label={t.moreLabel}>
+  {t.more.map(([page, title, text]) => (
+    <a href={link(lang, page)}>
+      <b>{title}</b>
+      <span>{text}</span>
+    </a>
+  ))}
+</nav>
+<script>
+  import '../scripts/arrive';
+</script>
