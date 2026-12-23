@@ -1,0 +1,60 @@
+---
+import Plan from './Plan.astro';
+import { ids, plans } from '../data/plans';
+import { copy, lasari, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="top">
+  <h1>{t.apartmentsTitle}</h1>
+  <p>{t.apartmentsLead}</p>
+</section>
+{plans.map((p, i) => (
+  <section class="flat" id={ids[i]}>
+    <div class="night" style={`--w: ${p.width}`}>
+      <Plan index={i} label={`${t.plan}: ${t.rooms[i][0]}`} />
+    </div>
+    <div>
+      <h2>{t.rooms[i][0]}</h2>
+      <p class="size">
+        {p.area} {t.unit}
+        <span>
+          {t.upTo} {p.guests} {t.guests}
+        </span>
+      </p>
+      <p>
+        {t.rooms[i][1]} {t.details[i]}
+      </p>
+      <p class="actions">
+        <a class="button" href={lasari.booking}>
+          {t.bookLong}
+        </a>
+        <a class="button ghost" href={lasari.gallery[lang]}>
+          {t.photos}
+        </a>
+      </p>
+    </div>
+  </section>
+))}
+<p class="small scale">{t.scale}</p>
+<section class="inside">
+  <h2>{t.insideTitle}</h2>
+  <div class="columns">
+    {t.inside.map(([name, items]) => (
+      <div>
+        <h3>{name}</h3>
+        <ul>
+          {(items as string[]).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p>{t.cleaning}</p>
+</section>

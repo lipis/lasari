@@ -19,6 +19,9 @@
   margin: 0;
 }
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   overflow-wrap: break-word;
 }
 ul {
@@ -298,7 +301,7 @@ nav {
 }
 
 .inside {
-  padding-top: var(--gap);
+  padding-block: var(--gap);
 }
 .columns {
   display: grid;
@@ -316,7 +319,6 @@ nav {
   grid-template-columns: 1fr 1.25fr;
   gap: 40px 5vw;
   align-items: center;
-  margin-top: var(--gap);
   padding-block: clamp(48px, 7vw, 96px);
   background: #dbe1f8;
 }
@@ -367,7 +369,7 @@ dd {
 }
 
 .contact {
-  padding-block: var(--gap);
+  padding-block: clamp(28px, 5vw, 72px) var(--gap);
 }
 .contact dl {
   display: flex;
@@ -376,6 +378,113 @@ dd {
   margin-block: 36px;
 }
 
+nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: var(--gap);
+  border-top: 1px solid var(--line);
+}
+.more a {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 32px var(--edge) 40px;
+  text-decoration: none;
+}
+.more a + a {
+  border-left: 1px solid var(--line);
+}
+.more a:hover {
+  background: var(--light);
+}
+.more b {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.room h2 a {
+  text-decoration-thickness: 1px;
+}
+
+.top {
+  padding-block: clamp(28px, 5vw, 72px) clamp(32px, 4vw, 56px);
+}
+.top p {
+  margin-top: 20px;
+  font-size: 1.15rem;
+}
+.flat {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px 5vw;
+  align-items: center;
+  padding-bottom: 32px;
+}
+.night {
+  padding: clamp(20px, 3vw, 44px) clamp(20px, 3vw, 44px) 0;
+  background: #231942;
+}
+.night .plan {
+  width: calc((var(--w) + 20) / 1020 * 100%);
+  margin-inline: auto;
+}
+.flat .actions,
+.area .actions {
+  margin-top: 24px;
+}
+.scale {
+  padding-inline: var(--edge);
+}
+
+.host {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px 6vw;
+  align-items: center;
+  padding-block: clamp(28px, 4vw, 56px) var(--gap);
+}
+.host svg {
+  display: block;
+  width: 100%;
+}
+.host p {
+  margin-top: 24px;
+  max-width: 52ch;
+  font-size: 1.15rem;
+}
+.wall {
+  fill: #231942;
+}
+.light {
+  fill: var(--light);
+}
+.beam {
+  fill: var(--light);
+  opacity: 0.35;
+}
+.leaf {
+  fill: #dbe1f8;
+}
+.frame {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+}
+.handle {
+  fill: #231942;
+}
+.pad {
+  fill: #4a3d75;
+}
+
+main {
+  flex: 1;
+}
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -396,6 +505,9 @@ footer {
   }
   .hero,
   .area,
+  .flat,
+  .host,
+  .more,
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -431,6 +543,19 @@ footer {
   .far,
   .ring-label {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 800px) {
+  .more a + a {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .more a {
+    padding-block: 22px;
+  }
+  .host svg {
+    max-width: 300px;
   }
 }
 

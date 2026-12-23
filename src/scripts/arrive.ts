@@ -3,7 +3,7 @@ const panel = document.querySelector<HTMLElement>('[data-arrive]')!;
 const slider = panel.querySelector('input')!;
 const clock = panel.querySelector('[data-clock]')!;
 const note = panel.querySelector<HTMLElement>('[data-note]')!;
-const rooms = document.querySelector<HTMLElement>('#rooms')!;
+const rooms = document.querySelector<HTMLElement>('[data-rooms]')!;
 
 type Rgb = [number, number, number];
 const night: Rgb = [35, 25, 66];

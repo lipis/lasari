@@ -1,0 +1,61 @@
+---
+import { copy, lasari, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="contact">
+  <h1>{t.contactTitle}</h1>
+  <dl>
+    <div>
+      <dt>{t.facts.where}</dt>
+      <dd>
+        {t.address[0]}
+        <br />
+        {t.address[1]}
+      </dd>
+    </div>
+    <div>
+      <dt>{t.facts.phone}</dt>
+      <dd>
+        <a href={`tel:${lasari.tel}`}>{lasari.phone}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{t.facts.email}</dt>
+      <dd>
+        <a href={`mailto:${lasari.email}`}>{lasari.email}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{t.facts.times}</dt>
+      <dd>
+        {t.times[0]}
+        <br />
+        {t.times[1]}
+      </dd>
+    </div>
+    <div>
+      <dt>{t.facts.pets}</dt>
+      <dd>{t.pets}</dd>
+    </div>
+  </dl>
+  <p class="actions">
+    <a class="button" href={lasari.booking}>
+      {t.bookLong}
+    </a>
+    <a class="button ghost" href={lasari.directions}>
+      {t.directions}
+    </a>
+    <a class="button ghost" href={lasari.instagram}>
+      Instagram
+    </a>
+    <a class="button ghost" href={lasari.facebook}>
+      Facebook
+    </a>
+  </p>
+</section>

@@ -3,20 +3,27 @@ import '@fontsource-variable/geologica';
 import '../styles/global.css';
 import gr from 'flag-icons/flags/4x3/gr.svg?url';
 import gb from 'flag-icons/flags/4x3/gb.svg?url';
-import Map from '../components/Map.astro';
-import Plan from '../components/Plan.astro';
-import { plans } from '../data/plans';
-import { copy, indexable, lasari, type Lang } from '../data/site';
+import {
+  copy,
+  indexable,
+  lasari,
+  link,
+  pages,
+  type Lang,
+  type PageName,
+} from '../data/site';
 
 interface Props {
   lang: Lang;
+  page: PageName;
 }
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const t = copy[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const url = (path: string) => new URL(base + path, Astro.site).href;
-const paths: Record<Lang, string> = { el: '', en: 'en/' };
+const url = (path: string) => new URL(path, Astro.site).href;
 const other: Lang = lang === 'el' ? 'en' : 'el';
+const title = page === 'home' ? t.title : `${t.nav[page]} | ${lasari.name}`;
+const description = page === 'home' ? t.description : t.descriptions[page];
 ---
 
 <!doctype html>
@@ -24,19 +31,19 @@ const other: Lang = lang === 'el' ? 'en' : 'el';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{t.title}</title>
-    <meta name="description" content={t.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f1f3fc" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="canonical" href={url(paths[lang])} />
-    <link rel="alternate" hreflang="el" href={url('')} />
-    <link rel="alternate" hreflang="en" href={url('en/')} />
+    <link rel="canonical" href={url(link(lang, page))} />
+    <link rel="alternate" hreflang="el" href={url(link('el', page))} />
+    <link rel="alternate" hreflang="en" href={url(link('en', page))} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={url(paths[lang])} />
-    <meta property="og:image" content={url('og.png')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(link(lang, page))} />
+    <meta property="og:image" content={url(`${base}og.png`)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.headline} />
@@ -48,169 +55,30 @@ const other: Lang = lang === 'el' ? 'en' : 'el';
       {t.skip}
     </a>
     <header>
-      <a class="brand" href={base + paths[lang]}>
+      <a class="brand" href={link(lang, 'home')}>
         <b>LASARI</b> comfort living
       </a>
       <nav aria-label={lasari.name}>
-        <a href="#rooms">{t.nav.rooms}</a>
-        <a href="#inside">{t.nav.inside}</a>
-        <a href="#area">{t.nav.area}</a>
-        <a href="#contact">{t.nav.contact}</a>
+        {pages.map(
+          (name) =>
+            name !== 'home' && (
+              <a
+                href={link(lang, name)}
+                aria-current={name === page ? 'page' : undefined}
+              >
+                {t.nav[name]}
+              </a>
+            ),
+        )}
       </nav>
-      <a class="lang" href={base + paths[other]} hreflang={other} lang={other}>
+      <a class="lang" href={link(other, page)} hreflang={other} lang={other}>
         <img src={other === 'el' ? gr : gb} alt="" width="24" height="18" />
         {other === 'el' ? 'Ελληνικά' : 'English'}
       </a>
     </header>
 
     <main id="main">
-      <section class="hero">
-        <h1>{t.headline}</h1>
-        <div>
-          <p>{t.lead}</p>
-          <p class="actions">
-            <a class="button" href={lasari.booking}>
-              {t.bookLong}
-            </a>
-            <a class="button ghost" href={lasari.gallery[lang]}>
-              {t.photos}
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section id="rooms" class="rooms">
-        <div class="arrive" data-arrive hidden>
-          <label for="hour">{t.arrive}</label>
-          <output for="hour" data-clock>
-            21:30
-          </output>
-          <input
-            id="hour"
-            type="range"
-            min="0"
-            max="1425"
-            step="15"
-            value="1290"
-            aria-valuetext="21:30"
-          />
-          <p
-            data-note
-            data-night={t.notes.night}
-            data-early={t.notes.early}
-            data-ready={t.notes.ready}
-          >
-            {t.notes.ready}
-          </p>
-        </div>
-        <ul>
-          {plans.map((p, i) => (
-            <li style={`--w: ${p.width}`}>
-              <div class="sky">
-                <Plan index={i} label={`${t.plan}: ${t.rooms[i][0]}`} />
-              </div>
-              <div class="room">
-                <h2>{t.rooms[i][0]}</h2>
-                <p class="size">
-                  {p.area} {t.unit}
-                  <span>
-                    {t.upTo} {p.guests} {t.guests}
-                  </span>
-                </p>
-                <p>{t.rooms[i][1]}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p class="small">{t.scale}</p>
-      </section>
-
-      <section id="inside" class="inside">
-        <h2>{t.insideTitle}</h2>
-        <div class="columns">
-          {t.inside.map(([name, items]) => (
-            <div>
-              <h3>{name}</h3>
-              <ul>
-                {(items as string[]).map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p>{t.cleaning}</p>
-      </section>
-
-      <section id="area" class="area">
-        <div>
-          <h2>{t.areaTitle}</h2>
-          <dl>
-            {t.area.map(([name, text]) => (
-              <div>
-                <dt>{name}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <figure>
-          <Map lang={lang} />
-          <figcaption class="small">{t.mapNote}</figcaption>
-        </figure>
-      </section>
-
-      <section id="contact" class="contact">
-        <h2>{t.contactTitle}</h2>
-        <dl>
-          <div>
-            <dt>{t.facts.where}</dt>
-            <dd>
-              {t.address[0]}
-              <br />
-              {t.address[1]}
-            </dd>
-          </div>
-          <div>
-            <dt>{t.facts.phone}</dt>
-            <dd>
-              <a href={`tel:${lasari.tel}`}>{lasari.phone}</a>
-            </dd>
-          </div>
-          <div>
-            <dt>{t.facts.email}</dt>
-            <dd>
-              <a href={`mailto:${lasari.email}`}>{lasari.email}</a>
-            </dd>
-          </div>
-          <div>
-            <dt>{t.facts.times}</dt>
-            <dd>
-              {t.times[0]}
-              <br />
-              {t.times[1]}
-            </dd>
-          </div>
-          <div>
-            <dt>{t.facts.pets}</dt>
-            <dd>{t.pets}</dd>
-          </div>
-        </dl>
-        <p class="actions">
-          <a class="button" href={lasari.booking}>
-            {t.bookLong}
-          </a>
-          <a class="button ghost" href={lasari.directions}>
-            {t.directions}
-          </a>
-          <a class="button ghost" href={lasari.instagram}>
-            Instagram
-          </a>
-          <a class="button ghost" href={lasari.facebook}>
-            Facebook
-          </a>
-        </p>
-      </section>
+      <slot />
     </main>
 
     <footer>
@@ -221,8 +89,5 @@ const other: Lang = lang === 'el' ? 'en' : 'el';
         {t.made} <a href="https://lipis.dev">Lipis</a>
       </p>
     </footer>
-    <script>
-      import '../scripts/arrive';
-    </script>
   </body>
 </html>

@@ -1,5 +1,13 @@
 export type Lang = 'el' | 'en';
 
+export const pages = ['home', 'apartments', 'area', 'host', 'contact'] as const;
+export type PageName = (typeof pages)[number];
+
+export function link(lang: Lang, page: PageName) {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  return `${base}${lang === 'en' ? 'en/' : ''}${page === 'home' ? '' : `${page}/`}`;
+}
+
 // Set to true once the owners approve the site.
 export const indexable = false;
 
@@ -18,6 +26,11 @@ export const lasari = {
   directions:
     'https://www.google.com/maps/dir/?api=1&destination=40.6459101,22.9291266',
   position: { lat: 40.6459101, lon: 22.9291266 },
+};
+
+export const host = {
+  handle: '@o_saris',
+  instagram: 'https://www.instagram.com/o_saris/',
 };
 
 // `side` says which side of its dot the label sits on.
@@ -54,9 +67,9 @@ const el = {
     'Νεόδμητα στούντιο και διαμερίσματα 35, 45 και 65 τ.μ. πίσω από τον Σιδηροδρομικό Σταθμό Θεσσαλονίκης, με πρόσβαση χωρίς κλειδί όλο το 24ωρο.',
   skip: 'Μετάβαση στο περιεχόμενο',
   nav: {
-    rooms: 'Διαμερίσματα',
-    inside: 'Παροχές',
+    apartments: 'Διαμερίσματα',
     area: 'Περιοχή',
+    host: 'Ο ιδιοκτήτης',
     contact: 'Επικοινωνία',
   },
   book: 'Κράτηση',
@@ -151,6 +164,33 @@ const el = {
   directions: 'Οδηγίες',
   unofficial: 'Ανεπίσημη πρόταση σχεδιασμού. Η επίσημη σελίδα είναι το',
   made: 'Φτιαγμένο από τον',
+  descriptions: {
+    apartments:
+      'Στούντιο 35 τ.μ. και διαμερίσματα 45 και 65 τ.μ. στη Θεσσαλονίκη: κατόψεις, άτομα και παροχές.',
+    area: 'Πού βρίσκεται το LASARI: πίσω από τον Σιδηροδρομικό Σταθμό Θεσσαλονίκης, με μετρό και λεωφορεία κοντά.',
+    host: 'Ο άνθρωπος πίσω από το LASARI comfort living στη Θεσσαλονίκη.',
+    contact:
+      'Κράτηση, τηλέφωνο, e-mail, διεύθυνση και ώρες check-in για το LASARI comfort living.',
+  },
+  moreLabel: 'Περισσότερα',
+  more: [
+    ['apartments', 'Τα διαμερίσματα', 'Οι τρεις τύποι και ό,τι θα βρείτε μέσα'],
+    ['area', 'Η περιοχή', 'Σταθμός, μετρό και αποστάσεις'],
+    ['host', 'Ο ιδιοκτήτης', 'Ο άνθρωπος πίσω από το LASARI'],
+  ] as [PageName, string, string][],
+  apartmentsTitle: 'Τρεις τύποι, από 35 έως 65 τ.μ.',
+  apartmentsLead:
+    'Όλα είναι νεόδμητα, με δική τους κουζίνα και είσοδο χωρίς κλειδί.',
+  details: [
+    'Έχει κρεβάτι Coco-Mat και καναπέ-κρεβάτι.',
+    'Ο καναπές στο καθιστικό γίνεται κρεβάτι.',
+    'Ο καναπές στο καθιστικό γίνεται κρεβάτι και το ντους είναι walk-in.',
+  ],
+  hostTitle: 'Ο άνθρωπος πίσω από το LASARI',
+  host: [
+    'Το LASARI έχει έναν σκοπό: μια άνετη και χαλαρή διαμονή σε ένα νεόδμητο κτίριο, με οικολογικές μεθόδους που μειώνουν το περιβαλλοντικό αποτύπωμα.',
+    'Η πόρτα ανοίγει χωρίς κλειδί, αλλά πίσω της υπάρχει άνθρωπος. Θα βρείτε τον ιδιοκτήτη στο Instagram.',
+  ],
 };
 
 const en: typeof el = {
@@ -159,9 +199,9 @@ const en: typeof el = {
     'Newly built studios and apartments of 35, 45 and 65 m² behind Thessaloniki railway station, with keyless access around the clock.',
   skip: 'Skip to content',
   nav: {
-    rooms: 'Apartments',
-    inside: 'Amenities',
+    apartments: 'Apartments',
     area: 'Area',
+    host: 'The owner',
     contact: 'Contact',
   },
   book: 'Book',
@@ -252,6 +292,36 @@ const en: typeof el = {
   directions: 'Directions',
   unofficial: 'Unofficial design proposal. The official site is',
   made: 'Made by',
+  descriptions: {
+    apartments:
+      'A 35 m² studio and apartments of 45 and 65 m² in Thessaloniki: floor plans, guests and amenities.',
+    area: 'Where LASARI is: behind Thessaloniki railway station, with the metro and buses nearby.',
+    host: 'The person behind LASARI comfort living in Thessaloniki.',
+    contact:
+      'Booking, phone, email, address and check-in times for LASARI comfort living.',
+  },
+  moreLabel: 'More',
+  more: [
+    [
+      'apartments',
+      'The apartments',
+      'The three types and what you’ll find inside',
+    ],
+    ['area', 'The area', 'Station, metro and distances'],
+    ['host', 'The owner', 'The person behind LASARI'],
+  ],
+  apartmentsTitle: 'Three types, from 35 to 65 m²',
+  apartmentsLead: 'All newly built, with their own kitchen and keyless entry.',
+  details: [
+    'It has a Coco-Mat bed and a sofa bed.',
+    'The living room sofa turns into a bed.',
+    'The living room sofa turns into a bed, and the shower is walk-in.',
+  ],
+  hostTitle: 'The person behind LASARI',
+  host: [
+    'LASARI has one purpose: a comfortable, relaxing stay in a newly built place, using ecological methods that reduce its environmental impact.',
+    'The door opens without a key, but there is a person behind it. You’ll find the owner on Instagram.',
+  ],
 };
 
 export const copy: Record<Lang, typeof el> = { el, en };

@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Home from '../components/Home.astro';
+import Apartments from '../components/Apartments.astro';
+import Area from '../components/Area.astro';
+import Host from '../components/Host.astro';
+import Contact from '../components/Contact.astro';
+import { pages, type Lang } from '../data/site';
+
+export function getStaticPaths() {
+  return (['el', 'en'] as Lang[]).flatMap((lang) =>
+    pages.map((page) => ({
+      params: {
+        path:
+          [lang === 'en' && 'en', page !== 'home' && page]
+            .filter(Boolean)
+            .join('/') || undefined,
+      },
+      props: { lang, page },
+    })),
+  );
+}
+const { lang, page } = Astro.props;
+const Content = {
+  home: Home,
+  apartments: Apartments,
+  area: Area,
+  host: Host,
+  contact: Contact,
+}[page];
+---
+
+<Page lang={lang} page={page}>
+  <Content lang={lang} />
+</Page>

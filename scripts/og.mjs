@@ -11,7 +11,7 @@ const page = await browser.newPage({
 await page.goto('http://localhost:4399/', { waitUntil: 'networkidle' });
 await page.addStyleTag({
   content: `
-    nav, .lang, .hero > div, .arrive, .room { display: none !important }
+    nav, .lang, .hero > div, .arrive, .room, .more { display: none !important }
     header { padding-block: 22px 0 }
     .brand { font-size: 26px }
     .hero { display: block; padding-block: 8px 24px }
