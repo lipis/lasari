@@ -17,37 +17,130 @@ const number = new Intl.NumberFormat(lang, {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
+
+// Little houses, only on the land side of the seafront. Decorative.
+const houses = [
+  [-52, -14],
+  [-32, -26],
+  [96, -20],
+  [117, -12],
+  [139, -25],
+  [198, -18],
+  [219, -8],
+  [246, -22],
+  [-48, 62],
+  [-28, 72],
+  [34, 62],
+  [55, 72],
+  [77, 60],
+  [118, 76],
+  [139, 64],
+  [160, 78],
+  [206, 62],
+  [228, 74],
+  [252, 58],
+  [206, 102],
+  [266, 116],
+  [236, 186],
+  [258, 176],
+  [280, 190],
+];
 ---
 
 <svg class="map" viewBox="-70 -50 370 360" role="img" aria-label={t.map}>
+  {/* The seafront is simplified, from the port to the new promenade. */}
+  <path
+    class="sea"
+    d="M-70 108L-30 117L8 124L6 146H14L17 127L32 131L30 154H39L42 137L92 162L128 192L157 223L168 250L180 310H-70z"
+  ></path>
+  <text class="sea-label" x="30" y="252">
+    {t.sea}
+  </text>
   {[100, 200, 300].map((r) => (
     <>
       <circle class="ring" r={r} />
-      <text class="ring-label" y={r + 4}>
+      <text class={r > 110 ? 'ring-label at-sea' : 'ring-label'} y={r + 4}>
         {r / 100} {t.km}
       </text>
     </>
   ))}
-  {places.map((p) => {
+  {houses.map(([x, y], i) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path class="wall-light" d="M-7 0v-10H7V0z" />
+      <path class={i % 3 ? 'roof' : 'roof soft'} d="M-9 -10L0 -18L9 -10z" />
+      <path class="ink" d="M-4 -7h3v3h-3zM2 -6h3v6h-3z" />
+    </g>
+  ))}
+  <g class="station">
+    <path
+      class="rail"
+      d="M-70 32H27M-66 29v6M-56 29v6M-46 29v6M-36 29v6M-26 29v6M-16 29v6M-6 29v6M4 29v6M14 29v6M24 29v6"
+    ></path>
+    <path class="wall-light" d="M-22 29V14H-9V7H9v7H22v15z"></path>
+    <path class="roof" d="M-24 14v-3H-9v3zM24 14v-3H9v3zM-11 7V4H11v3z"></path>
+    <path
+      class="ink"
+      d="M-19 18h4v5h-4zM-13 18h4v5h-4zM9 18h4v5H9zM15 18h4v5h-4zM-4 29v-8h8v8z"
+    ></path>
+    <circle class="clock" cy="13.5" r="4"></circle>
+    <path class="hands" d="M0 11v2.5h2"></path>
+    <path class="train" d="M-68 30V19h32q8 1 10 11z"></path>
+    <path
+      class="glass"
+      d="M-64 22h6v4h-6zM-55 22h6v4h-6zM-46 22h6v4h-6zM-37 22h4l3 4h-7z"
+    ></path>
+  </g>
+  {places.map((p, i) => {
     const { x, y, km } = spot(p.lat, p.lon);
-    const left = p.side === 'left';
+    const above = p.side === 'above';
+    const label = i === 0 ? 32 : above ? 0 : 18;
     return (
       <g
-        transform={`translate(${x} ${y})`}
-        text-anchor={left ? 'end' : 'start'}
+        transform={`translate(${i === 0 ? 0 : x} ${y})`}
+        text-anchor={above ? 'middle' : 'start'}
       >
-        <circle class="dot" r="4" />
-        <text x={left ? -10 : 10} y="1">
-          {p.name[lang]}
-        </text>
-        <text class="far" x={left ? -10 : 10} y="14">
+        {i === 1 && (
+          <>
+            <path class="wall-light" d="M-13 0v-18h26V0z" />
+            <path class="roof" d="M-15 -18v-3h30v3z" />
+            <path
+              class="ink"
+              d="M-10 0v-5a3 3 0 0 1 6 0v5zM-3 0v-5a3 3 0 0 1 6 0v5zM4 0v-5a3 3 0 0 1 6 0v5zM-9 -15h4v4h-4zM-2 -15h4v4h-4zM5 -15h4v4h-4z"
+            />
+          </>
+        )}
+        {i === 2 && (
+          <>
+            <path class="wall-light" d="M-13 0v-12h26V0zM-8 -12v-5H8v5z" />
+            <path class="roof" d="M-8 -17a8 8 0 0 1 16 0zM-15 -12v-2h30v2z" />
+            <path
+              class="ink"
+              d="M-3 0v-5a3 3 0 0 1 6 0v5zM-10 -8h3v4h-3zM7 -8h3v4H7z"
+            />
+          </>
+        )}
+        {i === 3 && (
+          <>
+            <path class="wall-light" d="M-8 0v-25H8V0zM-4 -28v-6h8v6z" />
+            <path class="wall-light" d="M-10 -25v-5h4v2h4v-2h4v2h4v-2h4v5z" />
+            <path class="ink" d="M-2 0v-5h4v5zM-5 -12h3v4h-3zM2 -19h3v4H2z" />
+          </>
+        )}
+        <text class="far" x={label} y={i === 0 ? 15 : above ? -26 : 7}>
           {number.format(km)} {t.km}
+        </text>
+        <text x={label} y={i === 0 ? -1 : above ? -42 : -9}>
+          {p.name[lang]}
         </text>
       </g>
     );
   })}
-  <rect class="home" x="-7" y="-7" width="14" height="14"></rect>
-  <text class="home-label" x="14" y="-3">
+  <g class="home">
+    <path d="M-11 -3v-17H11v17z"></path>
+    <path class="home-roof" d="M-15 -19L0 -33L15 -19z"></path>
+    <path class="ink" d="M-7 -15h5v5h-5zM2 -15h6v12H2z"></path>
+  </g>
+  <text class="home-label" x="20" y="-9">
     LASARI
   </text>
 </svg>

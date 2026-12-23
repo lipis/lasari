@@ -41,4 +41,6 @@ Collected in December 2026. Confirm them with the owners before treating this as
 
 The owner page (`/host/`) uses the purpose stated on lasari.gr and the Instagram account Lipis named. Nothing else about the owner is known yet.
 
+On the map, the named places and LASARI are at their real positions. The houses are decoration and the coastline is approximate, drawn by hand.
+
 The floor plans have the right area, but their layouts are made up. The owners' logo and photos are not used. The site links to their gallery instead.

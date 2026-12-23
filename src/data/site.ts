@@ -33,7 +33,7 @@ export const host = {
   instagram: 'https://www.instagram.com/o_saris/',
 };
 
-// `side` says which side of its dot the label sits on.
+// `side` says where the label sits next to its drawing.
 export const places = [
   {
     lat: 40.64444,
@@ -44,7 +44,7 @@ export const places = [
   {
     lat: 40.63238,
     lon: 22.94094,
-    side: 'left',
+    side: 'above',
     name: { el: 'Πλατεία Αριστοτέλους', en: 'Aristotelous Square' },
   },
   {
@@ -147,7 +147,9 @@ const el = {
     ],
   ],
   map: 'Χάρτης με τις αποστάσεις από το LASARI σε ευθεία γραμμή',
-  mapNote: 'Αποστάσεις σε ευθεία γραμμή. Ο βορράς είναι πάνω.',
+  mapNote:
+    'Αποστάσεις σε ευθεία γραμμή. Ο βορράς είναι πάνω και η ακτή απλοποιημένη.',
+  sea: 'Θερμαϊκός',
   km: 'χλμ.',
   contactTitle: 'Κράτηση και επικοινωνία',
   facts: {
@@ -275,7 +277,8 @@ const en: typeof el = {
     ],
   ],
   map: 'Map of straight-line distances from LASARI',
-  mapNote: 'Straight-line distances. North is up.',
+  mapNote: 'Straight-line distances. North is up, and the coast is simplified.',
+  sea: 'Thermaic Gulf',
   km: 'km',
   contactTitle: 'Booking and contact',
   facts: {
