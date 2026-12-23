@@ -1,0 +1,53 @@
+---
+import { copy, lasari, places, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+
+// One kilometre is 100 units. LASARI is the origin.
+const spot = (lat: number, lon: number) => {
+  const x = (lon - lasari.position.lon) * 84.48;
+  const y = (lasari.position.lat - lat) * 111.2;
+  return { x: x * 100, y: y * 100, km: Math.hypot(x, y) };
+};
+const number = new Intl.NumberFormat(lang, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+---
+
+<svg class="map" viewBox="-70 -50 370 360" role="img" aria-label={t.map}>
+  {[100, 200, 300].map((r) => (
+    <>
+      <circle class="ring" r={r} />
+      <text class="ring-label" y={r + 4}>
+        {r / 100} {t.km}
+      </text>
+    </>
+  ))}
+  {places.map((p) => {
+    const { x, y, km } = spot(p.lat, p.lon);
+    const left = p.side === 'left';
+    return (
+      <g
+        transform={`translate(${x} ${y})`}
+        text-anchor={left ? 'end' : 'start'}
+      >
+        <circle class="dot" r="4" />
+        <text x={left ? -10 : 10} y="1">
+          {p.name[lang]}
+        </text>
+        <text class="far" x={left ? -10 : 10} y="14">
+          {number.format(km)} {t.km}
+        </text>
+      </g>
+    );
+  })}
+  <rect class="home" x="-7" y="-7" width="14" height="14"></rect>
+  <text class="home-label" x="14" y="-3">
+    LASARI
+  </text>
+</svg>

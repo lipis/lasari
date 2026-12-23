@@ -1,0 +1,444 @@
+:root {
+  --paper: #f1f3fc;
+  --ink: #231942;
+  --soft: #5a5278;
+  --line: #c6cbe6;
+  --light: #ffdc5e;
+  --sky: #231942;
+  --edge: clamp(20px, 4vw, 64px);
+  --gap: clamp(72px, 10vw, 136px);
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    350 1.0625rem/1.55 'Geologica Variable',
+    sans-serif;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  overflow-wrap: break-word;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid #5b4bd6;
+  outline-offset: 3px;
+}
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.3rem, 5.4vw, 5rem);
+}
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+}
+h3,
+dt {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+section {
+  padding-inline: var(--edge);
+  scroll-margin-top: 24px;
+}
+.small {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 1;
+  padding: 10px 16px;
+  background: var(--light);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  padding: 18px var(--edge);
+}
+header a {
+  padding-block: 10px;
+  text-decoration: none;
+}
+header a:hover {
+  text-decoration: underline;
+}
+.brand {
+  margin-right: auto;
+}
+.brand b {
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang img {
+  border-radius: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.button {
+  padding: 13px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+.button:hover {
+  color: var(--ink);
+  background: var(--light);
+}
+.ghost {
+  color: var(--ink);
+  background: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 32px 6vw;
+  align-items: end;
+  padding-block: clamp(28px, 5vw, 72px) clamp(40px, 5vw, 64px);
+}
+.hero p:first-child {
+  margin-bottom: 24px;
+  max-width: 44ch;
+  font-size: 1.15rem;
+}
+
+.arrive {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px 16px;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+.arrive[hidden] {
+  display: none;
+}
+.arrive label,
+.arrive output {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.arrive output {
+  font-variant-numeric: tabular-nums;
+}
+.arrive p {
+  color: var(--soft);
+}
+.arrive input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(
+      90deg,
+      #231942 0 23%,
+      #f0a496 29%,
+      #a4c0fa 37.5% 69%,
+      #ec8a7a 77%,
+      #231942 85%
+    )
+    center / 100% 14px no-repeat;
+  cursor: grab;
+}
+.arrive input::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--light);
+}
+.arrive input::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--light);
+}
+
+/* Columns follow the real widths, so all three plans share one scale. */
+.rooms > ul {
+  display: grid;
+  grid-template-columns: 558fr 712fr 1020fr;
+  column-gap: clamp(20px, 3vw, 48px);
+}
+.rooms > ul::before {
+  content: '';
+  grid-area: 1 / 1 / 2 / -1;
+  margin-inline: calc(-1 * var(--edge));
+  background: var(--sky);
+}
+.rooms li {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.rooms li:nth-child(1) {
+  grid-column: 1;
+}
+.rooms li:nth-child(2) {
+  grid-column: 2;
+}
+.rooms li:nth-child(3) {
+  grid-column: 3;
+}
+.sky {
+  align-self: end;
+  padding-top: clamp(28px, 4vw, 60px);
+}
+.room {
+  padding-top: 24px;
+}
+.room h2 {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+.size {
+  margin-block: 8px;
+  font-weight: 600;
+}
+.size span {
+  margin-left: 0.8em;
+  font-weight: 350;
+}
+.room p:last-child {
+  max-width: 40ch;
+}
+.rooms > .small {
+  margin-top: 32px;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+.floor {
+  fill: var(--light);
+  stroke: none;
+  transition: fill 0.4s;
+}
+.spill {
+  fill: var(--light);
+  opacity: 0.35;
+  stroke: none;
+  transition: opacity 0.4s;
+}
+.daylight .floor {
+  fill: #fbfbff;
+}
+.daylight .spill {
+  opacity: 0;
+}
+.things {
+  opacity: 0.8;
+}
+.swing {
+  stroke-width: 2.5;
+}
+.walls {
+  stroke: #fff;
+  stroke-width: 14;
+}
+.daylight .walls {
+  stroke: var(--ink);
+}
+.window {
+  stroke: #8fb0f5;
+  stroke-width: 14;
+}
+.entrance {
+  stroke: #fff;
+  stroke-width: 9;
+}
+.daylight .entrance {
+  stroke: var(--ink);
+}
+
+.inside {
+  padding-top: var(--gap);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(24px, 4vw, 64px);
+  margin-block: 40px 28px;
+}
+.columns li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.area {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px 5vw;
+  align-items: center;
+  margin-top: var(--gap);
+  padding-block: clamp(48px, 7vw, 96px);
+  background: #dbe1f8;
+}
+.area dl {
+  display: grid;
+  gap: 22px;
+  margin-top: 32px;
+}
+dd {
+  margin: 0;
+}
+.area dd {
+  max-width: 46ch;
+}
+.map {
+  display: block;
+  width: 100%;
+  fill: var(--ink);
+  font-size: 12px;
+}
+.ring {
+  fill: none;
+  stroke: #a9b4df;
+  stroke-width: 1;
+}
+.ring-label {
+  fill: var(--soft);
+  text-anchor: middle;
+  font-size: 10px;
+}
+.far {
+  fill: var(--soft);
+  font-size: 11px;
+}
+.home {
+  fill: var(--light);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.map text {
+  stroke: #dbe1f8;
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.home-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.contact {
+  padding-block: var(--gap);
+}
+.contact dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(28px, 4vw, 64px);
+  margin-block: 36px;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 24px var(--edge) 32px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  nav {
+    order: 3;
+    width: 100%;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+  }
+  .hero,
+  .area,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arrive {
+    grid-template-columns: 1fr auto;
+  }
+  .arrive p {
+    grid-column: 1 / -1;
+    min-height: 3.1em;
+  }
+  .rooms > ul {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .rooms > ul::before {
+    display: none;
+  }
+  .rooms li:nth-child(n) {
+    display: block;
+    grid-area: auto;
+  }
+  .sky {
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    background: var(--sky);
+  }
+  .plan {
+    width: calc((var(--w) + 20) / 1020 * 100%);
+  }
+  .map {
+    font-size: 15px;
+  }
+  .far,
+  .ring-label {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
